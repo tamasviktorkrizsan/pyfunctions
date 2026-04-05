@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 # Source code: https://refactoring.guru/design-patterns
 
 """Design pattern library codes.

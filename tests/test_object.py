@@ -1,19 +1,31 @@
 #!/usr/bin/env python3
 
+import os
 import unittest
 
-import object
+import pyfunctions
 
 from unittest.mock import Mock
 
+import pathlib
+
+TEST_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), 'tests\\build\\output_test_folder_1')
+
+
+
 
 class TestMakeObjectList(unittest.TestCase):
+
+
+    def setUp(self):
+
+        os.chdir(TEST_FOLDER_PATH)
 
     def test_pattern_list_2_object_list(self):
 
         mock = Mock(input_file=['*.txt', '*.log'])
 
-        object_list = object.make_object_list(mock)
+        object_list = pyfunctions.object.make_object_list(mock)
 
         self.assertEqual(object_list[0].input_file, 'input_test_file_1.txt', '*.txt 1 doesnt work')
 
@@ -27,7 +39,7 @@ class TestMakeObjectList(unittest.TestCase):
 
         mock = Mock(input_file='*.txt')
 
-        object_list = object.make_object_list(mock)
+        object_list = pyfunctions.object.make_object_list(mock)
 
         self.assertEqual(object_list[0].input_file, 'input_test_file_1.txt', '*.txt 1 doesnt work')
 
@@ -35,9 +47,9 @@ class TestMakeObjectList(unittest.TestCase):
 
     def test_exact_file_2_object_list(self):
 
-        mock = Mock(input_file='test_folder/input_test_file_1.txt')
+        mock = Mock(input_file='input_test_file_1.txt')
 
-        object_list = object.make_object_list(mock)
+        object_list = pyfunctions.object.make_object_list(mock)
 
         self.assertEqual(object_list[0].input_file, 'input_test_file_1.txt', '*.txt 1 doesnt work')
 

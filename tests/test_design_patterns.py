@@ -2,8 +2,8 @@
 
 import unittest
 
-import sys
-sys.path.insert(0, r'c:\Users\Tomi\github\python-functions\src')
+# import sys
+# sys.path.insert(0, r'c:\Users\Tomi\github\python-functions\src')
 
 import pyfunctions
 

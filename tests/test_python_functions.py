@@ -4,13 +4,13 @@ import unittest
 
 import sys
 
-import _python_functions
+import pyfunctions
 
 
 class TestPythonFunctions(unittest.TestCase):
 
     def setUp(self):
-        self.settings = _python_functions.UserSettings()
+        self.settings = pyfunctions._user.Settings()
 
     def tearDown(self):
 

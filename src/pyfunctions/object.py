@@ -14,7 +14,7 @@ import copy
 
 import re
 
-import _python_functions
+import pyfunctions
 
 
 def _pattern_list_2_object_list(input_object: object) -> list[object]:
@@ -31,7 +31,7 @@ def _pattern_list_2_object_list(input_object: object) -> list[object]:
             Returns:
                 A list of objects.
     """
-    _env = _python_functions.UserSettings()
+    _env = pyfunctions._user.Settings()
 
     _obj_list = []
 
@@ -70,7 +70,7 @@ def _pattern_2_object_list(input_object: object) -> list[object]:
                     A list of objects.
     """
 
-    _env = _python_functions.UserSettings()
+    _env = pyfunctions._user.Settings()
 
     _obj_list = []
 
@@ -130,6 +130,7 @@ def make_object_list(input_object: object) -> list[object]:
     if type(input_object.input_file) is list:
 
         obj_list = _pattern_list_2_object_list(input_object)
+
 
     elif re.match(r"\*", input_object.input_file):
 

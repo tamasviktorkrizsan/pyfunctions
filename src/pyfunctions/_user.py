@@ -1,21 +1,15 @@
-#!/usr/bin/env python3
-# part of python-functions Copyright (C) 2024 Tamas Viktor Krizsan
-# <https://github.com/tamasviktorkrizsan>
-# License: GPL-3.0-or-later
-"""This module contains python related settings."""
+"""This modules allows defining custom python behaviour"""
 
 import sys
-
 import os
-
 import json
 
-import design_patterns
+from . import design_patterns
 
 
 # TODO: modify this class, to extract settings from a env file
 
-class UserSettings(metaclass=design_patterns.SingletonMeta):
+class Settings(metaclass=design_patterns.SingletonMeta):
     """This class storing environment settings for python-functions.
 
         Attributes:

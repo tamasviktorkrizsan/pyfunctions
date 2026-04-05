@@ -1,6 +1,6 @@
 import unittest
 
-import filter
+import pyfunctions
 
 
 class TestParameterFilter(unittest.TestCase):
@@ -10,7 +10,7 @@ class TestParameterFilter(unittest.TestCase):
 
         expected = True
 
-        result = filter.filter_parameter(input_parameter)
+        result = pyfunctions.filter.filter_parameter(input_parameter)
 
         self.assertEqual(expected, result)
 
@@ -20,7 +20,7 @@ class TestParameterFilter(unittest.TestCase):
 
         expected = True
 
-        result = filter.filter_parameter(input_parameter)
+        result = pyfunctions.filter.filter_parameter(input_parameter)
 
         self.assertEqual(expected, result)
 
@@ -30,7 +30,7 @@ class TestParameterFilter(unittest.TestCase):
 
         expected = True
 
-        result = filter.filter_parameter(input_parameter)
+        result = pyfunctions.filter.filter_parameter(input_parameter)
 
         self.assertEqual(expected, result)
 
@@ -39,7 +39,7 @@ class TestParameterFilter(unittest.TestCase):
 
         expected = True
 
-        result = filter.filter_parameter(input_parameter)
+        result = pyfunctions.filter.filter_parameter(input_parameter)
 
         self.assertEqual(expected, result)
 
@@ -49,7 +49,7 @@ class TestParameterFilter(unittest.TestCase):
 
         expected = False
 
-        result = filter.filter_parameter(input_parameter)
+        result = pyfunctions.filter.filter_parameter(input_parameter)
 
         self.assertEqual(expected, result)
 
