@@ -8,6 +8,8 @@ import os
 import pathlib
 import re
 
+from pyfunctions import filter
+
 
 def convert_raw_string(input_string: str):
     """Convert a normal string to a raw string. Useful for handling dos style paths.
@@ -49,28 +51,6 @@ def search_list(input_list: list, input_pattern: str) -> bool:
     return False
 
 
-def filter_filename(input_filename: str) -> str:
-    """Filter file or folder names with filesystem problematic characters.
-
-        Replace filesystem problematic characters in filenames, to make it more OS/Shell/aesthetic friendly.
-        Ordinary filenames will be returned untouched.
-        The following characters will be replaced:
-
-        Original character -> new character
-        Whitespace(" ") -> Underscore("_")
-
-        Args:
-            input_filename(str): filename string.
-
-        Returns:
-            Corrected or untouched filename string.
-    """
-
-    # TODO: expand this function with more replace patterns
-
-    return input_filename.replace(" ", "_")
-
-
 def make_folder_name(output_folder_name: str):
     """Create an output folder name with path for output shell commands.
 
@@ -109,11 +89,11 @@ def make_filename(input_filename: str,
 
     if output_filename_suffix is None:
 
-        output_filename = filter_filename(filename.stem)
+        output_filename = filter.filename(filename.stem)
 
     else:
 
-        output_filename = filter_filename(filename.stem) + output_filename_suffix
+        output_filename = filter.filename(filename.stem) + output_filename_suffix
 
     if output_folder_name is None:
 
