@@ -6,7 +6,7 @@ import os
 
 import pathlib
 
-import pyfunctions
+from pyfunctions import file
 
 
 TEST_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), 'tests\\build')
@@ -22,7 +22,7 @@ class TestMakeFolderName(unittest.TestCase):
 
         # Arrange & Act
 
-        result = pyfunctions.file.make_folder_name('OUTPUT')
+        result = file.make_folder_name('OUTPUT')
 
         # Assert
 
@@ -41,7 +41,7 @@ class TestMakeFilename(unittest.TestCase):
 
         # Act
 
-        result = pyfunctions.file.make_filename(input_filename, output_format)
+        result = file.make_filename(input_filename, output_format)
 
         # Assert
 
@@ -57,7 +57,7 @@ class TestMakeFilename(unittest.TestCase):
 
         # Act
 
-        result = pyfunctions.file.make_filename(input_filename, output_format, 'OUTPUT')
+        result = file.make_filename(input_filename, output_format, 'OUTPUT')
 
         # Assert
 
@@ -76,7 +76,7 @@ class TestScanExtension(unittest.TestCase):
 
         # Act
 
-        result = pyfunctions.file.scan_extension(self.input_filename)
+        result = file.scan_extension(self.input_filename)
 
         # Assert
 
@@ -95,7 +95,7 @@ class TestSearchList(unittest.TestCase):
 
         # Act
 
-        result = pyfunctions.file.search_list(input_filename, keyword)
+        result = file.search_list(input_filename, keyword)
 
         # Assert
 
@@ -112,7 +112,7 @@ class TestFilterFilename(unittest.TestCase):
 
         # Act
 
-        result = pyfunctions.file.filter_filename(input_text)
+        result = file.filter_filename(input_text)
 
         # Assert
 
@@ -133,7 +133,7 @@ class TestReversePath(unittest.TestCase):
 
         # Act
 
-        result = pyfunctions.file.reverse_path('Z_VERSION_CONTROL/CHECKSUM/')
+        result = file.reverse_path('Z_VERSION_CONTROL/CHECKSUM/')
 
         # Assert
 
@@ -149,7 +149,7 @@ class TestChangeDirectory(unittest.TestCase):
 
         # Act
 
-        pyfunctions.file.change_directory('output_test_folder_1')
+        file.change_directory('output_test_folder_1')
 
         # Assert
 
