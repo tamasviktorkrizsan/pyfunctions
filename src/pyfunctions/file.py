@@ -6,10 +6,7 @@
 """ This module contains file or folder related general operations, including naming, search."""
 import os
 import pathlib
-# from pathlib import Path
-
 import re
-
 
 
 def convert_raw_string(input_string: str):

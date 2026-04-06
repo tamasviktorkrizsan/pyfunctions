@@ -2,17 +2,15 @@
 
 import unittest
 
-# import sys
-# sys.path.insert(0, r'c:\Users\Tomi\github\python-functions\src')
+from pyfunctions import design_patterns
 
-import pyfunctions
 
 
 class TestSingletonMeta(unittest.TestCase):
 
     def test_SingletonMeta(self):
-        s1 = pyfunctions.design_patterns.SingletonMeta
-        s2 = pyfunctions.design_patterns.SingletonMeta
+        s1 = design_patterns.SingletonMeta
+        s2 = design_patterns.SingletonMeta
 
         self.assertEqual(id(s1), id(s2), "Singleton class unit test failed, variables containing different instances.")
 

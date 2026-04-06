@@ -8,8 +8,6 @@ import subprocess
 
 import os
 
-import sys
-
 
 def make_folder(folder_list: list[str]) -> any:
     """Recursively create multiple folders.
