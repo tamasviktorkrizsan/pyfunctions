@@ -6,7 +6,7 @@ import os
 
 import pathlib
 
-from pyfunctions import file
+from pyfunctions import file, filter
 
 
 TEST_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), 'tests\\build')
@@ -112,7 +112,7 @@ class TestFilterFilename(unittest.TestCase):
 
         # Act
 
-        result = file.filter_filename(input_text)
+        result = filter.filename(input_text)
 
         # Assert
 
