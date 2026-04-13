@@ -11,14 +11,11 @@
 # 	#python setup.py check -rms
 # 	flake8 --ignore=E501,E126,W503 email_validator tests
 
-# .PHONY: typing
-# typing:
-# 	mypy email_validator/*.py tests/*.py
 
 .PHONY: test
 test:
-	PYTHONPATH=.:$$PYTHONPATH pytest --cov=email_validator -k "not network"
-
+	pytest
+	
 # .PHONY: testcov
 # testcov: test
 # 	@echo "building coverage html"
