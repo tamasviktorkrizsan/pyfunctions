@@ -236,8 +236,6 @@ string.
 
 ## Developer notes
 
-EXAMPLE PROJECTS: https://github.com/JoshData/python-email-validator
-
 ### code style
 
 The code in this repository formatted according the standards of the Google Style Guides.
