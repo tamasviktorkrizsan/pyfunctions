@@ -250,4 +250,6 @@ https://github.com/angular/angular/blob/22b96b9/CONTRIBUTING.md#type
 
 ## Sources
 
+https://github.com/pypa/sampleproject/tree/main
+
 https://en.wikipedia.org/wiki/Filename#Reserved_characters_and_words
