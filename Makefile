@@ -14,10 +14,10 @@ install: requirements.txt
 	$(PIP) install --upgrade --requirement requirements.txt
 	
 .PHONY: test
-test: install
+test:
 	pytest
 
 .PHONY: lint
-lint: install
+lint:
 	pylint pyfunctions
 
