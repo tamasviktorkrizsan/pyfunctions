@@ -21,3 +21,7 @@ test:
 lint:
 	pylint pyfunctions
 
+.PHONY: fix
+fix:
+	black --verbose --line-length 80 --target-version py313 src
+
