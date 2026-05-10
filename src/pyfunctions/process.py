@@ -12,18 +12,20 @@ import os
 def make_folder(folder_list: list[str]) -> any:
     """Recursively create multiple folders.
 
-        Args:
-            folder_list: a list consist of folder name strings.
+    Args:
+        folder_list: a list consist of folder name strings.
 
-        Raises:
-            FileExistsError: An error occurred when the given folder is already exists.
+    Raises:
+        FileExistsError: An error occurred when the given folder is already exists.
     """
 
     for folder in folder_list:
 
         if os.path.exists(folder):
 
-            print("\n" + folder + " is already exists. Skipping folder creation")
+            print(
+                "\n" + folder + " is already exists. Skipping folder creation"
+            )
 
         else:
 
@@ -33,31 +35,31 @@ def make_folder(folder_list: list[str]) -> any:
 def start(command_object_list: list[dict]) -> any:
     """Execute a shell command.
 
-        Loop through a list of dictionaries and execute the 'command' key in each dict, furthermore this function can
-        create output folders, and record the contents of the shell into a logfile if the necessary values for the
-        'output_folder_list' and/or 'logfile' keys are present.
+    Loop through a list of dictionaries and execute the 'command' key in each dict, furthermore this function can
+    create output folders, and record the contents of the shell into a logfile if the necessary values for the
+    'output_folder_list' and/or 'logfile' keys are present.
 
 
-        Args:
+    Args:
 
-            command_object_list(list[dict]): a list of dictionaries. The dictionaries must contain the following keys...
+        command_object_list(list[dict]): a list of dictionaries. The dictionaries must contain the following keys...
 
-                command(list[str]):
+            command(list[str]):
 
-                    A list containing a valid shell command, broken down to tokens.
-                    Example: '[program, -programSwitch1, -programSwitch2, outputFile]'
+                A list containing a valid shell command, broken down to tokens.
+                Example: '[program, -programSwitch1, -programSwitch2, outputFile]'
 
-                output_folder_list(list[str]):
+            output_folder_list(list[str]):
 
-                    Optional key. A list containing output folder names, that are needed to be created.
+                Optional key. A list containing output folder names, that are needed to be created.
 
-                logfile(str):
+            logfile(str):
 
-                    Optional key. An output logfile name, all contents of the console goes here.
+                Optional key. An output logfile name, all contents of the console goes here.
 
-                Returns:
-                    Only returns the command, when the 'unittest' module is among the loaded modules.
-        """
+            Returns:
+                Only returns the command, when the 'unittest' module is among the loaded modules.
+    """
 
     # if 'unittest' in sys.modules:
     #
@@ -87,48 +89,67 @@ def start(command_object_list: list[dict]) -> any:
 
     for i in command_object_list:
 
-        print('\nCOMMAND:')
+        print("\nCOMMAND:")
 
-        print(i['command'])
+        print(i["command"])
 
-        print('\nOUTPUT FOLDER LIST:')
+        print("\nOUTPUT FOLDER LIST:")
 
-        print(i['output_folder_list'])
+        print(i["output_folder_list"])
 
-        print('\nLOGFILE:')
+        print("\nLOGFILE:")
 
-        print(i['logfile'])
+        print(i["logfile"])
 
-        print('\n')
+        print("\n")
 
     for i in command_object_list:
 
         # create folder(s)
 
-        if i['output_folder_list'] is not None:
+        if i["output_folder_list"] is not None:
 
-            make_folder(i['output_folder_list'])
+            make_folder(i["output_folder_list"])
 
             # execute command with/without logging
             # ignore errors enabled for bypassing files with unicode characters
 
-        if i['logfile'] is None:
+        if i["logfile"] is None:
 
-            with subprocess.Popen(i['command'], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                  stderr=subprocess.STDOUT, bufsize=1, shell=True, universal_newlines=True,
-                                  errors="ignore", close_fds=True) as p:
+            with subprocess.Popen(
+                i["command"],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                bufsize=1,
+                shell=True,
+                universal_newlines=True,
+                errors="ignore",
+                close_fds=True,
+            ) as p:
 
                 for line in p.stdout:
-                    print(line, end='')
+                    print(line, end="")
 
         else:
 
-            with subprocess.Popen(i['command'], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                  stderr=subprocess.STDOUT, bufsize=1, shell=True, universal_newlines=True,
-                                  errors="ignore", close_fds=True) as p, open(i['logfile'], 'w') as process_item:
+            with (
+                subprocess.Popen(
+                    i["command"],
+                    stdin=subprocess.PIPE,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                    bufsize=1,
+                    shell=True,
+                    universal_newlines=True,
+                    errors="ignore",
+                    close_fds=True,
+                ) as p,
+                open(i["logfile"], "w") as process_item,
+            ):
 
                 for line in p.stdout:
-                    print(line, end='')
+                    print(line, end="")
                     process_item.write(line)
 
                 process_item.close()
@@ -137,15 +158,15 @@ def start(command_object_list: list[dict]) -> any:
 def return_value(command):
     """Execute a shell command and return its output.
 
-            Args:
+    Args:
 
-                    command(list[str]):
+            command(list[str]):
 
-                        A list containing a valid shell command, broken down to tokens.
-                        Example: '[program, -programSwitch1, -programSwitch2, outputFile]'
+                A list containing a valid shell command, broken down to tokens.
+                Example: '[program, -programSwitch1, -programSwitch2, outputFile]'
 
-                    Returns:
-                        string.
+            Returns:
+                string.
     """
 
     output = subprocess.check_output(command, shell=True)
@@ -156,15 +177,15 @@ def return_value(command):
 def return_code(command):
     """Execute a shell command and return its return code.
 
-            Args:
+    Args:
 
-                    command(list[str]):
+            command(list[str]):
 
-                        A list containing a valid shell command, broken down to tokens.
-                        Example: '[program, -programSwitch1, -programSwitch2, outputFile]'
+                A list containing a valid shell command, broken down to tokens.
+                Example: '[program, -programSwitch1, -programSwitch2, outputFile]'
 
-                    Returns:
-                        int.
+            Returns:
+                int.
     """
 
     print(command)
