@@ -4,7 +4,7 @@ import sys
 import os
 import json
 
-from pyfunctions import design_patterns
+from old_files.src.pyfunctions import design_patterns
 
 # TODO: modify this class, to extract settings from a env file
 

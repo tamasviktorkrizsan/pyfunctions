@@ -1,6 +1,6 @@
 import unittest
 
-import pyfunctions
+import old_files.src.pyfunctions as pyfunctions
 
 
 class TestParameterFilter(unittest.TestCase):

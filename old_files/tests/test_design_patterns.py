@@ -2,7 +2,7 @@
 
 import unittest
 
-from pyfunctions import design_patterns
+from old_files.src.pyfunctions import design_patterns
 
 
 

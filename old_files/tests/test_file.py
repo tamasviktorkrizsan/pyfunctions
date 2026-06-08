@@ -6,7 +6,8 @@ import os
 
 import pathlib
 
-from pyfunctions import file, filter
+from old_files.src.pyfunctions import file
+from old_files.src.pyfunctions import filter
 
 
 TEST_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), 'tests\\build')

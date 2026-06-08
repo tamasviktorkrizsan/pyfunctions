@@ -9,7 +9,7 @@ import os
 import pathlib
 import re
 
-from pyfunctions import filter
+from old_files.src.pyfunctions import filter
 
 
 def convert_raw_string(input_string: str):

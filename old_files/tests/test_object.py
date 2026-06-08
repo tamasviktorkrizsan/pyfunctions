@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import Mock
 import pathlib
 
-from pyfunctions import object
+from old_files.src.pyfunctions import object
 
 
 TEST_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), 'tests\\build\\output_test_folder_1')
