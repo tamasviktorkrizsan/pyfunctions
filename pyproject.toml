@@ -1,0 +1,37 @@
+
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyfunctions"
+version = "0.1.0"
+authors = [
+  { name="Tamas Viktor Krizsan", email="tamas@krizsanmunka.hu" },
+]
+description = "General python functions package"
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+license = "GPL-3.0-or-later"
+license-files = ["LICEN[CS]E*"]
+dependencies = [
+]
+[project.scripts]
+install = "main:install"
+test = "main:test"
+lint = "main:lint"
+fix = "main:fix"
+[project.urls]
+Homepage = "https://github.com/tamasviktorkrizsan/pyfunctions"
+Issues = "https://github.com/tamasviktorkrizsan/pyfunctions/issues"
+
+[dependency-groups]
+dev = [
+    "black>=23.3.0",
+    "pylint>=4.0.5",
+    "pytest>=8.2.2",
+]
