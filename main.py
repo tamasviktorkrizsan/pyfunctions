@@ -1,25 +1,88 @@
-# from site import venv
+"""This module contains repository functions."""
+
+import os
 import subprocess
-import black
+import sys
 from pylint.lint import Run
 import pytest
+
 
 def main():
     print("Hello from python-functions!")
 
+
 def install():
-    subprocess.run(["uv", "venv", "--clear", "--python", "3.10"])
-    subprocess.run(["source", ".venv/bin/activate"])
-    subprocess.run(["uv", "pip", "install", "--group", "dev"])
+    if os.path.exists(os.path.join(".venv")):
+        print("Virtual environment is already installed.")
+    else:
+        print("Setting up virtual environment...")
+        subprocess.run(
+            ["uv", "venv", "--clear", "--python", "3.10"], check=False
+        )
+        subprocess.run(["uv", "pip", "install", "--group", "dev"], check=False)
 
 
 def test():
-    pytest.main(['-v', 'tests/'])
+    pytest.main(["-v", "tests/"])
+
 
 def lint():
-    Run(['src/pyfunctions/'])
+    rcfile = os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "pylintrc")
+    )
+    return Run(
+        [
+            f"--rcfile={rcfile}",
+            "main.py",
+            "src/pyfunctions/",
+            "tests/",
+        ],
+        exit=False,
+    ).linter.msg_status
+
+
 def fix():
-    black.main(['-v', '--verbose', '--line-length', '80', '--target-version', 'py310', 'src/pyfunctions/'])        
+    files = ["main.py", "src/pyfunctions/", "tests/"]
+    docformatter = [
+        sys.executable,
+        "-m",
+        "docformatter",
+        "--black",
+        "--in-place",
+        "--wrap-summaries",
+        "80",
+        "--wrap-descriptions",
+        "80",
+        "--force-wrap",
+    ]
+    for targets in [
+        ["--recursive", "src/pyfunctions/", "tests/"],
+        ["main.py"],
+    ]:
+        result = subprocess.run([*docformatter, *targets], check=False)
+        # docformatter returns 3 when it reformats files, even with --in-place.
+        if result.returncode not in (0, 3):
+            result.check_returncode()
+
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "black",
+            "--line-length",
+            "80",
+            "--target-version",
+            "py310",
+            *files,
+        ],
+        check=True,
+    )
+
+
+def lint_fix():
+    fix()
+    return lint()
+
 
 if __name__ == "__main__":
     main()
