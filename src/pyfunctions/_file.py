@@ -3,28 +3,28 @@
 # <https://github.com/tamasviktorkrizsan>
 # License: GPL-3.0-or-later
 
-"""This module contains file or folder related general operations, including naming, search."""
+"""This module contains file or folder related general operations, including
+naming, search."""
 
 import os
 import pathlib
 import re
 
-from pyfunctions import filter
+from pyfunctions import _filter
 
 
 def convert_raw_string(input_string: str):
-    """Convert a normal string to a raw string. Useful for handling dos style paths.
+    """Convert a normal string to a raw string.
 
-    Arguments:
+    Useful for handling dos style paths.     Arguments:
 
-        input_string(str): A normal string.
+    input_string(str): A normal string.
 
     Returns:
 
-        A raw string.
+    A raw string.
     """
-
-    raw_folder_path = r"{}".format(input_string)
+    raw_folder_path = f"{input_string}"
 
     return raw_folder_path
 
@@ -32,18 +32,17 @@ def convert_raw_string(input_string: str):
 def search_list(input_list: list, input_pattern: str) -> bool:
     """Search in list for pattern.
 
-    Find out if the given pattern has at least 1 match among the input list's items.
+    Find out if the given pattern has at least 1 match among the input list's
+    items.
 
     Args:
 
-        input_list(list[str]): A list of strings. For example: ["*.mp4", "*.mkv"].
+    input_list(list[str]): A list of strings. For example: ["*.mp4", "*.mkv"].
 
-        input_pattern(str): A string type pattern. For example: ".mkv"
+    input_pattern(str): A string type pattern. For example: ".mkv"
 
-    Returns:
-        Boolean (True/False)
+    Returns:     Boolean (True/False)
     """
-
     pattern = convert_raw_string(input_pattern)
 
     for list_item in input_list:
@@ -55,13 +54,10 @@ def search_list(input_list: list, input_pattern: str) -> bool:
 def make_folder_name(output_folder_name: str):
     """Create an output folder name with path for output shell commands.
 
-    Args:
-        output_folder_name(str): folder name string.
+    Args:     output_folder_name(str): folder name string.
 
-    Returns:
-        folder path in a raw string (for dos style paths).
+    Returns:     folder path in a raw string (for dos style paths).
     """
-
     folder_path = str(pathlib.Path.cwd().joinpath(output_folder_name))
 
     raw_folder_path = convert_raw_string(folder_path)
@@ -78,24 +74,25 @@ def make_filename(
 
     Args:
 
-        input_filename(str | None): filename string.
+    input_filename(str | None): filename string.
 
-        output_filename_suffix(str | None): added ending to the filename with the file extension included.
+    output_filename_suffix(str | None): added ending to the filename with the
+    file extension included.
 
-        output_folder_name(str | None): optional. It will concat the filename with a folder or absolute path.
+    output_folder_name(str | None): optional. It will concat the filename with a
+    folder or absolute path.
 
-    Returns:
-        filename or full path in a raw string (for windows style paths).
+    Returns:     filename or full path in a raw string (for windows style
+    paths).
     """
-
     filename = pathlib.Path(input_filename)
 
     if output_filename_suffix is None:
-        output_filename = filter.filename(filename.stem)
+        output_filename = _filter.filename(filename.stem)
 
     else:
         output_filename = (
-            filter.filename(filename.stem) + output_filename_suffix
+            _filter.filename(filename.stem) + output_filename_suffix
         )
 
     if output_folder_name is None:
@@ -116,13 +113,10 @@ def scan_extension(input_filename: str) -> str:
 
     Extract the input file's extension.
 
-    Args:
-        input_filename(str): string.
+    Args:     input_filename(str): string.
 
-    Returns:
-        file extension in the following format: ".extension"
+    Returns:     file extension in the following format: ".extension"
     """
-
     filename = pathlib.Path(input_filename)
 
     extension = filename.suffix
@@ -133,23 +127,20 @@ def scan_extension(input_filename: str) -> str:
 def reverse_path(input_path: str) -> str:
     """Reverse a given path.
 
-    Invert a given path by stepping back its root folder replacing folder names with ('../'). For example:
-    ('folder/subfolder') -> ('../../')
+    Invert a given path by stepping back its root folder replacing folder names
+    with ('../'). For example: ('folder/subfolder') -> ('../../')
 
-    Args:
-        input_path(str): a relative path.
+    Args:     input_path(str): a relative path.
 
-    Returns:
-        inverted path string
+    Returns:     inverted path string
     """
-
     # handle mixed style paths
 
     folder_depth = input_path.count("/") + input_path.count("\\")
 
     inverted_path = "../"
 
-    for i in range(folder_depth):
+    for _ in range(folder_depth):
         inverted_path += "../"
 
     return inverted_path
@@ -158,16 +149,13 @@ def reverse_path(input_path: str) -> str:
 def change_directory(input_path: str) -> any:
     """Change directory a given path.
 
-    Invert a given path by stepping back its root folder replacing folder names with ('../'). For example:
-    ('folder/subfolder') -> ('../../')
+    Invert a given path by stepping back its root folder replacing folder names
+    with ('../'). For example: ('folder/subfolder') -> ('../../')
 
-    Args:
-        input_path(str): a relative path.
+    Args:     input_path(str): a relative path.
 
-    Returns:
-        inverted path string
+    Returns:     inverted path string
     """
-
     absolute_path = os.path.join(pathlib.Path.cwd(), input_path)
 
     os.chdir(absolute_path)
