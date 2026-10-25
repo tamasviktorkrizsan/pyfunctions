@@ -2,7 +2,8 @@
 # part of python-ffmpeg Copyright (C) 2024 Tamas Viktor Krizsan
 # <https://github.com/tamasviktorkrizsan>
 # License: GPL-3.0-or-later
-"""This module contains (disc writing) shell operations, such as folder making and command execution"""
+"""This module contains (disc writing) shell operations, such as folder making
+and command execution."""
 
 import subprocess
 
@@ -12,13 +13,11 @@ import os
 def make_folder(folder_list: list[str]) -> any:
     """Recursively create multiple folders.
 
-    Args:
-        folder_list: a list consist of folder name strings.
+    Args:     folder_list: a list consist of folder name strings.
 
-    Raises:
-        FileExistsError: An error occurred when the given folder is already exists.
+    Raises:     FileExistsError: An error occurred when the given folder is
+    already exists.
     """
-
     for folder in folder_list:
         if os.path.exists(folder):
             print(
@@ -32,32 +31,33 @@ def make_folder(folder_list: list[str]) -> any:
 def start(command_object_list: list[dict]) -> any:
     """Execute a shell command.
 
-    Loop through a list of dictionaries and execute the 'command' key in each dict, furthermore this function can
-    create output folders, and record the contents of the shell into a logfile if the necessary values for the
+    Loop through a list of dictionaries and execute the 'command' key in each
+    dict, furthermore this function can create output folders, and record the
+    contents of the shell into a logfile if the necessary values for the
     'output_folder_list' and/or 'logfile' keys are present.
-
 
     Args:
 
-        command_object_list(list[dict]): a list of dictionaries. The dictionaries must contain the following keys...
+    command_object_list(list[dict]): a list of dictionaries. The dictionaries
+    must contain the following keys...
 
-            command(list[str]):
+    command(list[str]):
 
-                A list containing a valid shell command, broken down to tokens.
-                Example: '[program, -programSwitch1, -programSwitch2, outputFile]'
+    A list containing a valid shell command, broken down to tokens. Example:
+    '[program, -programSwitch1, -programSwitch2, outputFile]'
 
-            output_folder_list(list[str]):
+    output_folder_list(list[str]):
 
-                Optional key. A list containing output folder names, that are needed to be created.
+    Optional key. A list containing output folder names, that are needed to be
+    created.
 
-            logfile(str):
+    logfile(str):
 
-                Optional key. An output logfile name, all contents of the console goes here.
+    Optional key. An output logfile name, all contents of the console goes here.
 
-            Returns:
-                Only returns the command, when the 'unittest' module is among the loaded modules.
+    Returns:     Only returns the command, when the 'unittest' module is among
+    the loaded modules.
     """
-
     # if 'unittest' in sys.modules:
     #
     #     for i in command_object_list:
@@ -136,7 +136,7 @@ def start(command_object_list: list[dict]) -> any:
                     errors="ignore",
                     close_fds=True,
                 ) as p,
-                open(i["logfile"], "w") as process_item,
+                open(i["logfile"], "w", encoding="utf-8") as process_item,
             ):
                 for line in p.stdout:
                     print(line, end="")
@@ -150,15 +150,13 @@ def return_value(command):
 
     Args:
 
-            command(list[str]):
+    command(list[str]):
 
-                A list containing a valid shell command, broken down to tokens.
-                Example: '[program, -programSwitch1, -programSwitch2, outputFile]'
+    A list containing a valid shell command, broken down to tokens. Example:
+    '[program, -programSwitch1, -programSwitch2, outputFile]'
 
-            Returns:
-                string.
+    Returns:     string.
     """
-
     output = subprocess.check_output(command, shell=True)
 
     return output
@@ -169,17 +167,15 @@ def return_code(command):
 
     Args:
 
-            command(list[str]):
+    command(list[str]):
 
-                A list containing a valid shell command, broken down to tokens.
-                Example: '[program, -programSwitch1, -programSwitch2, outputFile]'
+    A list containing a valid shell command, broken down to tokens. Example:
+    '[program, -programSwitch1, -programSwitch2, outputFile]'
 
-            Returns:
-                int.
+    Returns:     int.
     """
-
     print(command)
 
-    result = subprocess.run(command, shell=True).returncode
+    result = subprocess.run(command, shell=True, check=False).returncode
 
     return result
