@@ -243,6 +243,12 @@ If you want to contribute to this project, then read the guide first.
 
 https://google.github.io/styleguide/pyguide.html
 
+Run `uv run lint-fix` to format the project with Black and docformatter, then
+check `main.py`, `src/pyfunctions/`, and `tests/` with Pylint. Black normalizes
+string quotes, while docformatter wraps docstrings. Long comments and string
+literals may still need manual edits. Other Pylint findings are reported and
+returned as the command's exit status.
+
 for commits:
 
 https://github.com/angular/angular/blob/22b96b9/CONTRIBUTING.md#type
