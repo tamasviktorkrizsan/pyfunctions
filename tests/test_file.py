@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+"""This module contains tests for the file operations."""
 
 import unittest
 
@@ -6,88 +6,93 @@ import os
 
 import pathlib
 
-from pyfunctions import file
-from pyfunctions import filter
+from pyfunctions import _file
+from pyfunctions import _filter
 
 
-TEST_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), 'tests\\build')
+TEST_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), "tests\\build")
 
 
 class TestMakeFolderName(unittest.TestCase):
-
+    """This class contains tests for the make_folder_name function."""
     def setUp(self):
-
         os.chdir(TEST_FOLDER_PATH)
 
     def test_make_folder_name(self):
-
         # Arrange & Act
 
-        result = file.make_folder_name('OUTPUT')
+        result = _file.make_folder_name("OUTPUT")
 
         # Assert
 
-        self.assertEqual(result, os.path.join(TEST_FOLDER_PATH, 'OUTPUT'), 'make_folder_name function is not working')
+        self.assertEqual(
+            result,
+            os.path.join(TEST_FOLDER_PATH, "OUTPUT"),
+            "make_folder_name function is not working",
+        )
 
 
 class TestMakeFilename(unittest.TestCase):
-
+    """This class contains tests for the make_filename function."""
     def test_make_filename(self):
-
         # Arrange
 
-        input_filename = 'D:\\files\\test file 1.mkv'
+        input_filename = "D:\\files\\test file 1.mkv"
 
-        output_format = '.264'
+        output_format = ".264"
 
         # Act
 
-        result = file.make_filename(input_filename, output_format)
+        result = _file.make_filename(input_filename, output_format)
 
         # Assert
 
-        self.assertEqual(result, 'test_file_1.264', 'make_file_name function is not working')
+        self.assertEqual(
+            result, "test_file_1.264", "make_file_name function is not working"
+        )
 
     def test_make_filename_with_folder(self):
-
         # Arrange
 
-        input_filename = 'D:\\files\\test file 1.mkv'
+        input_filename = "D:\\files\\test file 1.mkv"
 
-        output_format = '.264'
+        output_format = ".264"
 
         # Act
 
-        result = file.make_filename(input_filename, output_format, 'OUTPUT')
+        result = _file.make_filename(input_filename, output_format, "OUTPUT")
 
         # Assert
 
-        self.assertEqual(result, 'OUTPUT\\test_file_1.264', 'make_file_name function is not working')
+        self.assertEqual(
+            result,
+            "OUTPUT\\test_file_1.264",
+            "make_file_name function is not working",
+        )
 
 
 class TestScanExtension(unittest.TestCase):
-
+    """This class contains tests for the scan_extension function."""
     def setUp(self):
-
         # Arrange
 
-        self.input_filename = 'test file 1.mkv'
+        self.input_filename = "test file 1.mkv"
 
     def test_scan_extension(self):
-
         # Act
 
-        result = file.scan_extension(self.input_filename)
+        result = _file.scan_extension(self.input_filename)
 
         # Assert
 
-        self.assertEqual(result, '.mkv', 'scan_extension function is not working')
+        self.assertEqual(
+            result, ".mkv", "scan_extension function is not working"
+        )
 
 
 class TestSearchList(unittest.TestCase):
-
+    """This class contains tests for the search_list function."""
     def test_search_list(self):
-
         # Arrange
 
         input_filename = ["*.webm", "*.mp4", "*.mkv"]
@@ -96,67 +101,72 @@ class TestSearchList(unittest.TestCase):
 
         # Act
 
-        result = file.search_list(input_filename, keyword)
+        result = _file.search_list(input_filename, keyword)
 
         # Assert
 
-        self.assertEqual(result, True, 'test_search_list function is not working')
+        self.assertEqual(
+            result, True, "test_search_list function is not working"
+        )
 
 
 class TestFilterFilename(unittest.TestCase):
-
+    """This class contains tests for the filter_filename function."""
     def test_filter_filename(self):
-
         # Arrange
 
-        input_text = 'input test file 1.txt'
+        input_text = "input test file 1.txt"
 
         # Act
 
-        result = filter.filename(input_text)
+        result = _filter.filename(input_text)
 
         # Assert
 
-        expected = 'input_test_file_1.txt'
+        expected = "input_test_file_1.txt"
 
-        self.assertEqual(result, expected, 'scan_extension function is not working')
+        self.assertEqual(
+            result, expected, "scan_extension function is not working"
+        )
 
 
 class TestReversePath(unittest.TestCase):
-
+    """This class contains tests for the reverse_path function."""
     def setUp(self):
-
         # Arrange
 
-        self.input_filename = 'test file 1.mkv'
+        self.input_filename = "test file 1.mkv"
 
     def test_reverse_path(self):
-
         # Act
 
-        result = file.reverse_path('Z_VERSION_CONTROL/CHECKSUM/')
+        result = _file.reverse_path("Z_VERSION_CONTROL/CHECKSUM/")
 
         # Assert
 
-        self.assertEqual(result, '../../../', 'reverse_path function is not working')
+        self.assertEqual(
+            result, "../../../", "reverse_path function is not working"
+        )
 
 
 class TestChangeDirectory(unittest.TestCase):
-
+    """This class contains tests for the change_directory function."""
     def setUp(self):
         os.chdir(TEST_FOLDER_PATH)
 
     def test_change_to_directory_1(self):
-
         # Act
 
-        file.change_directory('output_test_folder_1')
+        _file.change_directory("output_test_folder_1")
 
         # Assert
 
-        self.assertEqual(os.getcwd(), os.path.join(TEST_FOLDER_PATH, 'output_test_folder_1'),
-                         'change directory function is not working')
+        self.assertEqual(
+            os.getcwd(),
+            os.path.join(TEST_FOLDER_PATH, "output_test_folder_1"),
+            "change directory function is not working",
+        )
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()
