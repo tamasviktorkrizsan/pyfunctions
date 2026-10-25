@@ -25,6 +25,7 @@ install = "main:install"
 test = "main:test"
 lint = "main:lint"
 fix = "main:fix"
+lint-fix = "main:lint_fix"
 [project.urls]
 Homepage = "https://github.com/tamasviktorkrizsan/pyfunctions"
 Issues = "https://github.com/tamasviktorkrizsan/pyfunctions/issues"
@@ -32,6 +33,7 @@ Issues = "https://github.com/tamasviktorkrizsan/pyfunctions/issues"
 [dependency-groups]
 dev = [
     "black>=23.3.0",
+    "docformatter>=1.7.5",
     "pylint>=4.0.5",
     "pytest>=8.2.2",
 ]
