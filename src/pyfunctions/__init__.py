@@ -10,6 +10,7 @@ from pyfunctions import (
     _object,
     _process,
     _python,
+    _string,
 )
 
 __all__ = [
@@ -19,4 +20,5 @@ __all__ = [
     "_filter",
     "_object",
     "_process",
+    "_string",
 ]
