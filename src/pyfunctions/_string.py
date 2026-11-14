@@ -1,29 +1,21 @@
 #!/usr/bin/env python3
-# part of python-ffmpeg Copyright (C) 2024 Tamas Viktor Krizsan
+# part of python-functions Copyright (C) 2026 Tamas Viktor Krizsan
 # <https://github.com/tamasviktorkrizsan>
 # License: GPL-3.0-or-later
 
-import json
-
-import os
 
 
-def word_combinator(user_settings_file="data.json"):
+def word_combinator(word_list1: list, word_list2: list, conjunctive: str = " "):
 
-    json_file = open(
-        os.path.join(os.path.dirname(__file__), user_settings_file)
-    )
+    word_list_length1 = len(word_list1)
+    word_list_length2 = len(word_list2)
 
-    word_object = json.load(json_file)
+    combined_words = []
 
-    word_list = word_object["list"]
+    for prefix_index in range(0, word_list_length1):
 
-    word_list_length=len(word_list)
+        for suffix_index in range(0, word_list_length2):
 
-    for prefix_index in range(0, word_list_length):
+            combined_words.append(word_list1[prefix_index] + conjunctive + word_list2[suffix_index])
 
-        for suffix_index in range(0, word_list_length):
-
-            if prefix_index != suffix_index:
-
-                print(word_list[prefix_index] + " " + word_list[suffix_index])
+    return combined_words
