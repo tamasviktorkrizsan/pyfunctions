@@ -4,14 +4,16 @@ import unittest
 
 import pyfunctions
 
+
 class TestParameterFilter(unittest.TestCase):
     """This class contains tests for the parameter filter function."""
+
     def test_default(self):
         input_parameter = "default"
 
         expected = True
 
-        result = pyfunctions.filters.filter_parameter(input_parameter)
+        result = pyfunctions.file.filter_parameter(input_parameter)
 
         self.assertEqual(expected, result)
 

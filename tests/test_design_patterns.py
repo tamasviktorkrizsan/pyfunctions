@@ -2,13 +2,13 @@
 
 import unittest
 
-from pyfunctions import _design_patterns
+from pyfunctions import design_patterns
 
 
 class TestSingletonMeta(unittest.TestCase):
     def test_SingletonMeta(self):
-        s1 = _design_patterns.SingletonMeta
-        s2 = _design_patterns.SingletonMeta
+        s1 = design_patterns.SingletonMeta
+        s2 = design_patterns.SingletonMeta
 
         self.assertEqual(
             id(s1),

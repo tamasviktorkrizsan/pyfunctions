@@ -3,22 +3,14 @@
 # License: GPL-3.0-or-later
 """This package contains usefull python modules."""
 
-from pyfunctions import (
-    _design_patterns,
-    _file,
-    _filter,
-    _object,
-    _process,
-    _python,
-    _string,
-)
+from . import python, design_patterns, objects, strings, file_system, process
+
 
 __all__ = [
-    "_python",
-    "_design_patterns",
-    "_file",
-    "_filter",
-    "_object",
-    "_process",
-    "_string",
+    "python",
+    "design_patterns",
+    "objects",
+    "strings",
+    "file_system",
+    "process",
 ]

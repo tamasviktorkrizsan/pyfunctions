@@ -4,13 +4,14 @@ import unittest
 
 import sys
 
-from pyfunctions import _python
+from pyfunctions import python
 
 
 class TestPythonFunctions(unittest.TestCase):
     """This class contains tests for the Python functions."""
+
     def setUp(self):
-        self.settings = _python.Settings()
+        self.settings = python.Settings()
 
     def tearDown(self):
         del self.settings

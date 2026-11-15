@@ -6,8 +6,8 @@ import os
 
 import pathlib
 
-from pyfunctions import _file
-from pyfunctions import _filter
+from pyfunctions import file_system
+from pyfunctions import filters
 
 
 TEST_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), "tests\\build")
@@ -15,13 +15,14 @@ TEST_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), "tests\\build")
 
 class TestMakeFolderName(unittest.TestCase):
     """This class contains tests for the make_folder_name function."""
+
     def setUp(self):
         os.chdir(TEST_FOLDER_PATH)
 
     def test_make_folder_name(self):
         # Arrange & Act
 
-        result = _file.make_folder_name("OUTPUT")
+        result = file_system.make_folder_name("OUTPUT")
 
         # Assert
 
@@ -34,6 +35,7 @@ class TestMakeFolderName(unittest.TestCase):
 
 class TestMakeFilename(unittest.TestCase):
     """This class contains tests for the make_filename function."""
+
     def test_make_filename(self):
         # Arrange
 
@@ -43,7 +45,7 @@ class TestMakeFilename(unittest.TestCase):
 
         # Act
 
-        result = _file.make_filename(input_filename, output_format)
+        result = file_system.make_filename(input_filename, output_format)
 
         # Assert
 
@@ -60,7 +62,9 @@ class TestMakeFilename(unittest.TestCase):
 
         # Act
 
-        result = _file.make_filename(input_filename, output_format, "OUTPUT")
+        result = file_system.make_filename(
+            input_filename, output_format, "OUTPUT"
+        )
 
         # Assert
 
@@ -73,6 +77,7 @@ class TestMakeFilename(unittest.TestCase):
 
 class TestScanExtension(unittest.TestCase):
     """This class contains tests for the scan_extension function."""
+
     def setUp(self):
         # Arrange
 
@@ -81,7 +86,7 @@ class TestScanExtension(unittest.TestCase):
     def test_scan_extension(self):
         # Act
 
-        result = _file.scan_extension(self.input_filename)
+        result = file_system.scan_extension(self.input_filename)
 
         # Assert
 
@@ -92,6 +97,7 @@ class TestScanExtension(unittest.TestCase):
 
 class TestSearchList(unittest.TestCase):
     """This class contains tests for the search_list function."""
+
     def test_search_list(self):
         # Arrange
 
@@ -101,7 +107,7 @@ class TestSearchList(unittest.TestCase):
 
         # Act
 
-        result = _file.search_list(input_filename, keyword)
+        result = file_system.search_list(input_filename, keyword)
 
         # Assert
 
@@ -112,6 +118,7 @@ class TestSearchList(unittest.TestCase):
 
 class TestFilterFilename(unittest.TestCase):
     """This class contains tests for the filter_filename function."""
+
     def test_filter_filename(self):
         # Arrange
 
@@ -119,7 +126,7 @@ class TestFilterFilename(unittest.TestCase):
 
         # Act
 
-        result = _filter.filename(input_text)
+        result = filters.filename(input_text)
 
         # Assert
 
@@ -132,6 +139,7 @@ class TestFilterFilename(unittest.TestCase):
 
 class TestReversePath(unittest.TestCase):
     """This class contains tests for the reverse_path function."""
+
     def setUp(self):
         # Arrange
 
@@ -140,7 +148,7 @@ class TestReversePath(unittest.TestCase):
     def test_reverse_path(self):
         # Act
 
-        result = _file.reverse_path("Z_VERSION_CONTROL/CHECKSUM/")
+        result = file_system.reverse_path("Z_VERSION_CONTROL/CHECKSUM/")
 
         # Assert
 
@@ -151,13 +159,14 @@ class TestReversePath(unittest.TestCase):
 
 class TestChangeDirectory(unittest.TestCase):
     """This class contains tests for the change_directory function."""
+
     def setUp(self):
         os.chdir(TEST_FOLDER_PATH)
 
     def test_change_to_directory_1(self):
         # Act
 
-        _file.change_directory("output_test_folder_1")
+        file_system.change_directory("output_test_folder_1")
 
         # Assert
 

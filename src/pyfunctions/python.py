@@ -4,13 +4,13 @@ import sys
 import os
 import json
 
-from pyfunctions import _design_patterns
+from pyfunctions import design_patterns
 
 
 # TODO: modify this class, to extract settings from a env file
 
 
-class Settings(metaclass=_design_patterns.SingletonMeta):
+class Settings(metaclass=design_patterns.SingletonMeta):
     """This class storing environment settings for python-functions.
 
     Attributes:

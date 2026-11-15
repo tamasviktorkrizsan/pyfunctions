@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import Mock
 import pathlib
 
-from pyfunctions import _object
+from pyfunctions import objects
 
 
 TEST_FOLDER_PATH = os.path.join(
@@ -15,13 +15,14 @@ TEST_FOLDER_PATH = os.path.join(
 
 class TestMakeObjectList(unittest.TestCase):
     """This class contains tests for the make_object_list function."""
+
     def setUp(self):
         os.chdir(TEST_FOLDER_PATH)
 
     def test_pattern_list_2_object_list(self):
         mock = Mock(input_file=["*.txt", "*.log"])
 
-        object_list = _object.make_object_list(mock)
+        object_list = objects.make_object_list(mock)
 
         self.assertEqual(
             object_list[0].input_file,
@@ -50,7 +51,7 @@ class TestMakeObjectList(unittest.TestCase):
     def test_pattern_2_object_list(self):
         mock = Mock(input_file="*.txt")
 
-        object_list = _object.make_object_list(mock)
+        object_list = objects.make_object_list(mock)
 
         self.assertEqual(
             object_list[0].input_file,
@@ -67,7 +68,7 @@ class TestMakeObjectList(unittest.TestCase):
     def test_exact_file_2_object_list(self):
         mock = Mock(input_file="input_test_file_1.txt")
 
-        object_list = _object.make_object_list(mock)
+        object_list = objects.make_object_list(mock)
 
         self.assertEqual(
             object_list[0].input_file,

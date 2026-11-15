@@ -13,7 +13,7 @@ import copy
 
 import re
 
-from pyfunctions import _python
+from pyfunctions import python
 
 
 def _pattern_list_2_object_list(input_object: object) -> list[object]:
@@ -30,7 +30,7 @@ def _pattern_list_2_object_list(input_object: object) -> list[object]:
 
     Returns:     A list of objects.
     """
-    env = _python.Settings()
+    env = python.Settings()
 
     obj_list = []
 
@@ -64,7 +64,7 @@ def _pattern_2_object_list(input_object: object) -> list[object]:
 
     Returns:     A list of objects.
     """
-    env = _python.Settings()
+    env = python.Settings()
 
     obj_list = []
 

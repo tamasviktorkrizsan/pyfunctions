@@ -3,14 +3,12 @@
 # <https://github.com/tamasviktorkrizsan>
 # License: GPL-3.0-or-later
 
-"""This module contains file or folder related general operations, including
-naming, search."""
+"""This module contains file and folder related operations, including naming,
+search."""
 
 import os
 import pathlib
 import re
-
-from pyfunctions import _filter
 
 
 def convert_raw_string(input_string: str):
@@ -29,7 +27,7 @@ def convert_raw_string(input_string: str):
     return raw_folder_path
 
 
-def search_list(input_list: list, input_pattern: str) -> bool:
+def search_pattern(input_list: list, input_pattern: str) -> bool:
     """Search in list for pattern.
 
     Find out if the given pattern has at least 1 match among the input list's
@@ -88,11 +86,11 @@ def make_filename(
     filename = pathlib.Path(input_filename)
 
     if output_filename_suffix is None:
-        output_filename = _filter.filename(filename.stem)
+        output_filename = filter_filename(filename.stem)
 
     else:
         output_filename = (
-            _filter.filename(filename.stem) + output_filename_suffix
+            filter_filename(filename.stem) + output_filename_suffix
         )
 
     if output_folder_name is None:
@@ -161,3 +159,21 @@ def change_directory(input_path: str) -> any:
     os.chdir(absolute_path)
 
     print("\ndirectory changed to " + absolute_path)
+
+
+def filter_filename(input_filename: str) -> str:
+    """Filter file or folder names with filesystem problematic characters.
+
+    Replace filesystem problematic characters in filenames, to make it more
+    OS/Shell/aesthetic friendly. Ordinary filenames will be returned untouched.
+    The following characters will be replaced:
+
+    Original character -> new character Whitespace(" ") -> Underscore("_")
+
+    Args:     input_filename(str): filename string.
+
+    Returns:     Corrected or untouched filename string.
+    """
+    # TODO: expand this function with more replace patterns
+
+    return input_filename.replace(" ", "_")
