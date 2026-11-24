@@ -6,11 +6,11 @@
 # License: GPL-3.0-or-later
 
 
-def word_combinator(word_list1: list, word_list2: list, conjunctive: str = " "):
+def word_combinator(word_list1: list, word_list2: list, conjunctive: str = " ") -> list:
     word_list_length1 = len(word_list1)
     word_list_length2 = len(word_list2)
 
-    combined_words = []
+    combined_words:list = []
 
     for prefix_index in range(0, word_list_length1):
         for suffix_index in range(0, word_list_length2):
