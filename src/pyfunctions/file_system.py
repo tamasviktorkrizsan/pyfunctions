@@ -27,7 +27,7 @@ def convert_raw_string(input_string: str):
     return raw_folder_path
 
 
-def search_pattern(input_list: list, input_pattern: str) -> bool:
+def find_pattern(input_list: list, input_pattern: str) -> bool:
     """Search in list for pattern.
 
     Find out if the given pattern has at least 1 match among the input list's
