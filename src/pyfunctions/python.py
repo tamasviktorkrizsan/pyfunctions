@@ -22,9 +22,10 @@ class Settings(metaclass=design_patterns.SingletonMeta):
     files, when not run through the unittest module (true/false).
     """
 
-    def __init__(self, user_settings_file="python_user_settings.json"):
-        json_file = open(encoding="utf-8")(
-            os.path.join(os.path.dirname(__file__), user_settings_file)
+    def __init__(self, user_settings_file:str="python_user_settings.json"):
+        json_file = open(
+            os.path.join(os.path.dirname(__file__), user_settings_file),
+            encoding="utf-8"
         )
 
         user_setting = json.load(json_file)
