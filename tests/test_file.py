@@ -7,7 +7,6 @@ import os
 import pathlib
 
 from pyfunctions import file_system
-from pyfunctions import filters
 
 
 TEST_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), "tests\\build")
@@ -107,7 +106,7 @@ class TestSearchList(unittest.TestCase):
 
         # Act
 
-        result = file_system.search_list(input_filename, keyword)
+        result = file_system.find_pattern(input_filename, keyword)
 
         # Assert
 
@@ -126,14 +125,14 @@ class TestFilterFilename(unittest.TestCase):
 
         # Act
 
-        result = filters.filename(input_text)
+        result = file_system.filter_filename(input_text)
 
         # Assert
 
         expected = "input_test_file_1.txt"
 
         self.assertEqual(
-            result, expected, "scan_extension function is not working"
+            result, expected, "filter_filename function is not working"
         )
 
 
