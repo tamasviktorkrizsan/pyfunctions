@@ -7,6 +7,7 @@
 search."""
 
 import os
+import ntpath
 import pathlib
 import re
 
@@ -83,24 +84,23 @@ def make_filename(
     Returns:     filename or full path in a raw string (for windows style
     paths).
     """
-    filename = pathlib.Path(input_filename)
+    filename = ntpath.basename(input_filename)
+    filename_stem = ntpath.splitext(filename)[0]
 
     if output_filename_suffix is None:
-        output_filename = filter_filename(filename.stem)
+        output_filename = filter_filename(filename_stem)
 
     else:
         output_filename = (
-            filter_filename(filename.stem) + output_filename_suffix
+            filter_filename(filename_stem) + output_filename_suffix
         )
 
     if output_folder_name is None:
         return convert_raw_string(str(output_filename))
 
     else:
-        folder_name = pathlib.Path(output_folder_name)
-
         output_path = convert_raw_string(
-            str(folder_name.joinpath(output_filename))
+            ntpath.join(output_folder_name, output_filename)
         )
 
         return output_path
