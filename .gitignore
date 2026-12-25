@@ -242,6 +242,5 @@ fabric.properties
 # Python-functions
 .vscode
 tests/.pytest_cache
-tests/build
 
 
