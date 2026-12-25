@@ -23,7 +23,7 @@ def install():
 
 
 def test():
-    pytest.main(["-v", "tests/"])
+    return pytest.main(["-v", "tests/"])
 
 
 def lint():

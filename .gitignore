@@ -8,7 +8,7 @@ __pycache__/
 
 # Distribution / packaging
 .Python
-build/
+# build/
 develop-eggs/
 dist/
 downloads/
@@ -57,7 +57,7 @@ report/
 *.pot
 
 # Django stuff:
-*.log
+#*.log
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
@@ -242,6 +242,5 @@ fabric.properties
 # Python-functions
 .vscode
 tests/.pytest_cache
-tests/build
 
 

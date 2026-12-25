@@ -4,20 +4,30 @@ import os
 import unittest
 from unittest.mock import Mock
 import pathlib
+import tempfile
 
 from pyfunctions import objects
-
-
-TEST_FOLDER_PATH = os.path.join(
-    pathlib.Path.cwd(), "tests\\build\\output_test_folder_1"
-)
 
 
 class TestMakeObjectList(unittest.TestCase):
     """This class contains tests for the make_object_list function."""
 
     def setUp(self):
-        os.chdir(TEST_FOLDER_PATH)
+        self.original_directory = pathlib.Path.cwd()
+        self.temporary_directory = tempfile.TemporaryDirectory()
+        self.test_folder_path = pathlib.Path(self.temporary_directory.name)
+        os.chdir(self.test_folder_path)
+        for filename in (
+            "input_test_file_1.txt",
+            "input_test_file_2.txt",
+            "input_test_file_3.log",
+            "input_test_file_4.log",
+        ):
+            (self.test_folder_path / filename).touch()
+
+    def tearDown(self):
+        os.chdir(self.original_directory)
+        self.temporary_directory.cleanup()
 
     def test_pattern_list_2_object_list(self):
         mock = Mock(input_file=["*.txt", "*.log"])

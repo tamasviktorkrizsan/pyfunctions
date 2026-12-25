@@ -5,18 +5,23 @@ import unittest
 import os
 
 import pathlib
+import tempfile
 
 from pyfunctions import file_system
-
-
-TEST_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), "tests\\build")
 
 
 class TestMakeFolderName(unittest.TestCase):
     """This class contains tests for the make_folder_name function."""
 
     def setUp(self):
-        os.chdir(TEST_FOLDER_PATH)
+        self.original_directory = pathlib.Path.cwd()
+        self.temporary_directory = tempfile.TemporaryDirectory()
+        self.test_folder_path = pathlib.Path(self.temporary_directory.name)
+        os.chdir(self.test_folder_path)
+
+    def tearDown(self):
+        os.chdir(self.original_directory)
+        self.temporary_directory.cleanup()
 
     def test_make_folder_name(self):
         # Arrange & Act
@@ -27,7 +32,7 @@ class TestMakeFolderName(unittest.TestCase):
 
         self.assertEqual(
             result,
-            os.path.join(TEST_FOLDER_PATH, "OUTPUT"),
+            os.path.join(self.test_folder_path, "OUTPUT"),
             "make_folder_name function is not working",
         )
 
@@ -160,7 +165,15 @@ class TestChangeDirectory(unittest.TestCase):
     """This class contains tests for the change_directory function."""
 
     def setUp(self):
-        os.chdir(TEST_FOLDER_PATH)
+        self.original_directory = pathlib.Path.cwd()
+        self.temporary_directory = tempfile.TemporaryDirectory()
+        self.test_folder_path = pathlib.Path(self.temporary_directory.name)
+        (self.test_folder_path / "output_test_folder_1").mkdir()
+        os.chdir(self.test_folder_path)
+
+    def tearDown(self):
+        os.chdir(self.original_directory)
+        self.temporary_directory.cleanup()
 
     def test_change_to_directory_1(self):
         # Act
@@ -171,7 +184,7 @@ class TestChangeDirectory(unittest.TestCase):
 
         self.assertEqual(
             os.getcwd(),
-            os.path.join(TEST_FOLDER_PATH, "output_test_folder_1"),
+            os.path.join(self.test_folder_path, "output_test_folder_1"),
             "change directory function is not working",
         )
 
