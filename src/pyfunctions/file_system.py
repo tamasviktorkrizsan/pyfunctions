@@ -28,28 +28,6 @@ def convert_raw_string(input_string: str):
     return raw_folder_path
 
 
-def find_pattern(input_list: list, input_pattern: str) -> bool:
-    """Search in list for pattern.
-
-    Find out if the given pattern has at least 1 match among the input list's
-    items.
-
-    Args:
-
-    input_list(list[str]): A list of strings. For example: ["*.mp4", "*.mkv"].
-
-    input_pattern(str): A string type pattern. For example: ".mkv"
-
-    Returns:     Boolean (True/False)
-    """
-    pattern = convert_raw_string(input_pattern)
-
-    for list_item in input_list:
-        if re.search(pattern, list_item, re.IGNORECASE):
-            return True
-    return False
-
-
 def make_folder_name(output_folder_name: str):
     """Create an output folder name with path for output shell commands.
 

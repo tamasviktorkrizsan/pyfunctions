@@ -99,25 +99,6 @@ class TestScanExtension(unittest.TestCase):
         )
 
 
-class TestSearchList(unittest.TestCase):
-    """This class contains tests for the search_list function."""
-
-    def test_search_list(self):
-        # Arrange
-
-        input_filename = ["*.webm", "*.mp4", "*.mkv"]
-
-        keyword = ".mkv"
-
-        # Act
-
-        result = file_system.find_pattern(input_filename, keyword)
-
-        # Assert
-
-        self.assertEqual(
-            result, True, "test_search_list function is not working"
-        )
 
 
 class TestFilterFilename(unittest.TestCase):
