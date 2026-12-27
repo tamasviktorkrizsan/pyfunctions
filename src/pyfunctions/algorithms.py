@@ -7,7 +7,7 @@
 """This module contains common algorithm types."""
 
 
-def search(array: list, pattern: str) -> bool:
+def search(pattern: str, array: list) -> bool:
     """Case-insensitive search for a pattern in a list.
 
     Args:
@@ -18,9 +18,9 @@ def search(array: list, pattern: str) -> bool:
         True if the pattern is found, False otherwise.
     """
 
-    filtered_array: list = [item.lower() for item in array]
-
     filtered_pattern: str = pattern.lower()
+    
+    filtered_array: list = [item.lower() for item in array]
 
     i: int = 0
     array_length: int = len(array)
