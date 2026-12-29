@@ -2,12 +2,10 @@
 
 import sys
 import os
-import json
-
+from dotenv import load_dotenv
 from pyfunctions import design_patterns
 
-
-# TODO: modify this class, to extract settings from a env file
+load_dotenv()
 
 
 class Settings(metaclass=design_patterns.SingletonMeta):
@@ -22,23 +20,15 @@ class Settings(metaclass=design_patterns.SingletonMeta):
     files, when not run through the unittest module (true/false).
     """
 
-    def __init__(self, user_settings_file:str="python_user_settings.json"):
-        json_file = open(
-            os.path.join(os.path.dirname(__file__), user_settings_file),
-            encoding="utf-8"
+    def __init__(self):
+
+        self._absolute_path = os.getenv("ABSOLUTE_PATH")
+
+        self._production_byte_code_write = os.getenv(
+            "PRODUCTION_BYTE_CODE_WRITE"
         )
 
-        user_setting = json.load(json_file)
-
-        self._absolute_path = user_setting["ABSOLUTE_PATH"]
-
-        self._production_byte_code_write = user_setting[
-            "PRODUCTION_BYTE_CODE_WRITE"
-        ]
-
-        self._default_keywords = user_setting["DEFAULT_KEYWORDS"]
-
-        json_file.close()
+        self._default_keywords = os.getenv("DEFAULT_KEYWORDS")
 
         if (
             "unittest" not in sys.modules

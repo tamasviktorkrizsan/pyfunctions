@@ -4,17 +4,14 @@
 
 Basic library tools/dependency for other python based projects.
 
-
 ## Dependencies
 
 - python 3.10 <=
-
+- dotenv>=0.9.9
 
 ## Installation
 
-Set the PATH environmental variable to the directory where you want store your library
-files and copy the contents of the "lib" folder into.
-
+Set the PATH environmental variable to the "src/pyfunctions" directory.
 
 ## Usage
 
@@ -22,7 +19,6 @@ At the top of your client code, following the shebang `#!/usr/bin/env python3` l
 include one of the modules.
 
 After that, you can call these functions/classes/methods...
-
 
 ## Library Modules
 
@@ -44,8 +40,8 @@ The client class has to inherit it as a metaclass.
 #### convert_raw_string (function)
 
 Convert a normal string to a raw string.
-            
-**Arguments:** 
+
+**Arguments:**
 
 input_string(str): A normal string.
 
@@ -77,7 +73,7 @@ Boolean (True/False)
 
 Filter file or folder names with filesystem problematic characters.
 
-Replace filesystem problematic characters in filenames, to make it more OS/Shell/aesthetic friendly. 
+Replace filesystem problematic characters in filenames, to make it more OS/Shell/aesthetic friendly.
 Ordinary filenames will be returned untouched.
 
 The following characters will be replaced:
@@ -93,7 +89,7 @@ Whitespace(" ") -> Underscore("_")
 **Returns:**
 
 Corrected or untouched filename string.
-                
+
 ***
 
 #### make_folder (function)
@@ -114,16 +110,14 @@ FileExistsError: An error occurred when the given folder is already exists.
 
 Create an output folder name with path for output shell commands.
 
-
 **Arguments:**
 
 **output_folder_name(str):** folder name string.
 
-
 **Returns:**
 
 folder path in a raw string (for dos style paths).
-    
+
 ***
 
 #### make_filename (function)
@@ -197,7 +191,7 @@ create output folders, and record the contents of the shell into a logfile if th
 
 **Arguments:**
 
-**command_object_list(list[dict]):** 
+**command_object_list(list[dict]):**
 
 a list of dictionaries. The dictionaries must contain the following keys...
 
@@ -206,18 +200,18 @@ a list of dictionaries. The dictionaries must contain the following keys...
 A list containing a valid shell command, broken down to tokens.
 Example: `'[program, -programSwitch1, -programSwitch2, outputFile]'`
 
-**output_folder_list(list[str]):** 
+**output_folder_list(list[str]):**
 
 Optional key. A list containing output folder names, that are needed to be created.
 
-**logfile(str):** 
+**logfile(str):**
 
 Optional key. An output logfile name, all contents of the console goes here.
 
 **Returns:**
 
 Only returns the command, when the 'unittest' module is among the loaded modules.
-        
+
 ***
 
 #### return value (function)
@@ -226,13 +220,12 @@ Execute a shell command and return its output.
 
 **Arguments:**
 
-command(list[str]): A list containing a valid shell command, broken down to tokens. 
+command(list[str]): A list containing a valid shell command, broken down to tokens.
 Example: '[program, -programSwitch1, -programSwitch2, outputFile]'
 
 **Returns:**
 
 string.
-
 
 ## Developer notes
 
@@ -241,7 +234,7 @@ string.
 The code in this repository formatted according the standards of the Google Style Guides.
 If you want to contribute to this project, then read the guide first.
 
-https://google.github.io/styleguide/pyguide.html
+<https://google.github.io/styleguide/pyguide.html>
 
 Run `uv run lint-fix` to format the project with Black and docformatter, then
 check `main.py`, `src/pyfunctions/`, and `tests/` with Pylint. Black normalizes
@@ -251,11 +244,12 @@ returned as the command's exit status.
 
 for commits:
 
-https://github.com/angular/angular/blob/22b96b9/CONTRIBUTING.md#type
-
+<https://github.com/angular/angular/blob/22b96b9/CONTRIBUTING.md#type>
 
 ## Sources
 
-https://github.com/pypa/sampleproject/tree/main
+https://refactoring.guru/design-patterns
 
-https://en.wikipedia.org/wiki/Filename#Reserved_characters_and_words
+<https://en.wikipedia.org/wiki/Filename#Reserved_characters_and_words>
+
+<https://github.com/pypa/sampleproject/tree/main>
