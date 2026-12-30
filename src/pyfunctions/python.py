@@ -3,7 +3,7 @@
 import sys
 import os
 from dotenv import load_dotenv
-from pyfunctions import design_patterns
+from pyfunctions import design_patterns, constants
 
 load_dotenv()
 
@@ -28,7 +28,7 @@ class Settings(metaclass=design_patterns.SingletonMeta):
             "PRODUCTION_BYTE_CODE_WRITE"
         )
 
-        self._default_keywords = os.getenv("DEFAULT_KEYWORDS")
+        self._default_keywords = constants.DEFAULT_KEYWORDS
 
         if (
             "unittest" not in sys.modules
