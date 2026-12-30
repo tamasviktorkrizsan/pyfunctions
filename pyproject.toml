@@ -34,6 +34,7 @@ Issues = "https://github.com/tamasviktorkrizsan/pyfunctions/issues"
 [tool.setuptools]
 packages = ["pyfunctions"]
 package-dir = {"" = ".", "pyfunctions" = "src/pyfunctions"}
+py-modules = ["main"]
 
 [dependency-groups]
 dev = [
