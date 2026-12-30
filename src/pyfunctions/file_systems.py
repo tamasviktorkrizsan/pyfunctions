@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# part of python-ffmpeg Copyright (C) 2024 Tamas Viktor Krizsan
+# part of python-functions Copyright (C) 2024 Tamas Viktor Krizsan
 # <https://github.com/tamasviktorkrizsan>
 # License: GPL-3.0-or-later
 
@@ -8,7 +8,6 @@ search."""
 
 import os
 import pathlib
-import re
 
 
 def convert_raw_string(input_string: str):
@@ -25,28 +24,6 @@ def convert_raw_string(input_string: str):
     raw_folder_path = f"{input_string}"
 
     return raw_folder_path
-
-
-def find_pattern(input_list: list, input_pattern: str) -> bool:
-    """Search in list for pattern.
-
-    Find out if the given pattern has at least 1 match among the input list's
-    items.
-
-    Args:
-
-    input_list(list[str]): A list of strings. For example: ["*.mp4", "*.mkv"].
-
-    input_pattern(str): A string type pattern. For example: ".mkv"
-
-    Returns:     Boolean (True/False)
-    """
-    pattern = convert_raw_string(input_pattern)
-
-    for list_item in input_list:
-        if re.search(pattern, list_item, re.IGNORECASE):
-            return True
-    return False
 
 
 def make_folder_name(output_folder_name: str):
