@@ -10,10 +10,12 @@ permissions:
   contents: read
 
 jobs:
-  uv-example:
-    name: python
+  python-functions-job:
+    name: python-functions build
     runs-on: ubuntu-latest
     env:
+      ABSOLUTE_PATH: false
+      PRODUCTION_BYTE_CODE_WRITE: false
       INPUT_TESTING_PATH: tests/sandbox/input
       OUTPUT_TESTING_PATH: tests/sandbox/output
 
