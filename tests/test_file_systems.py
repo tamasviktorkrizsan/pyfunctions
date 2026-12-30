@@ -6,9 +6,9 @@ from pyfunctions import file_systems
 
 load_dotenv()
 
-INPUT_TESTING_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), os.getenv("INPUT_TESTING_PATH"))
+INPUT_TESTING_FOLDER_PATH = os.path.join(str(pathlib.Path.cwd()), os.getenv("INPUT_TESTING_PATH"))
 
-OUTPUT_TESTING_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), os.getenv("OUTPUT_TESTING_PATH"))
+OUTPUT_TESTING_FOLDER_PATH = os.path.join(str(pathlib.Path.cwd()), os.getenv("OUTPUT_TESTING_PATH"))
 
 
 @pytest.mark.output

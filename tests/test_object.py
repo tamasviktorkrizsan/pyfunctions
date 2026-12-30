@@ -7,9 +7,9 @@ from pyfunctions import objects
 
 load_dotenv()
 
-INPUT_TESTING_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), os.getenv("INPUT_TESTING_PATH"))
+INPUT_TESTING_FOLDER_PATH = os.path.join(str(pathlib.Path.cwd()), os.getenv("INPUT_TESTING_PATH"))
 
-OUTPUT_TESTING_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), os.getenv("OUTPUT_TESTING_PATH"))
+OUTPUT_TESTING_FOLDER_PATH = os.path.join(str(pathlib.Path.cwd()), os.getenv("OUTPUT_TESTING_PATH"))
 
 @pytest.mark.input
 class TestMakeObjectList(unittest.TestCase):
