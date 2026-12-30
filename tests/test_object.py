@@ -1,23 +1,22 @@
 """This module contains tests for the object folder."""
 
-import os
-import unittest
+import os, pathlib, unittest, pytest
 from unittest.mock import Mock
-import pathlib
-
+from dotenv import load_dotenv
 from pyfunctions import objects
 
+load_dotenv()
 
-TEST_FOLDER_PATH = os.path.join(
-    pathlib.Path.cwd(), "tests\\build\\output_test_folder_1"
-)
+INPUT_TESTING_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), os.getenv("INPUT_TESTING_PATH"))
 
+OUTPUT_TESTING_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), os.getenv("OUTPUT_TESTING_PATH"))
 
+@pytest.mark.input
 class TestMakeObjectList(unittest.TestCase):
     """This class contains tests for the make_object_list function."""
 
     def setUp(self):
-        os.chdir(TEST_FOLDER_PATH)
+        os.chdir(INPUT_TESTING_FOLDER_PATH)
 
     def test_pattern_list_2_object_list(self):
         mock = Mock(input_file=["*.txt", "*.log"])
@@ -26,25 +25,25 @@ class TestMakeObjectList(unittest.TestCase):
 
         self.assertEqual(
             object_list[0].input_file,
-            "input_test_file_1.txt",
+            "input test file 1.txt",
             "*.txt 1 doesnt work",
         )
 
         self.assertEqual(
             object_list[1].input_file,
-            "input_test_file_2.txt",
+            "input test file 2.txt",
             "*.txt 2 doesnt work",
         )
 
         self.assertEqual(
             object_list[2].input_file,
-            "input_test_file_3.log",
+            "input test file 3.log",
             "*.log 3 doesnt work",
         )
 
         self.assertEqual(
             object_list[3].input_file,
-            "input_test_file_4.log",
+            "input test file 4.log",
             "*.log 4 doesnt work",
         )
 
@@ -55,24 +54,24 @@ class TestMakeObjectList(unittest.TestCase):
 
         self.assertEqual(
             object_list[0].input_file,
-            "input_test_file_1.txt",
+            "input test file 1.txt",
             "*.txt 1 doesnt work",
         )
 
         self.assertEqual(
             object_list[1].input_file,
-            "input_test_file_2.txt",
+            "input test file 2.txt",
             "*.txt 2 doesnt work",
         )
 
     def test_exact_file_2_object_list(self):
-        mock = Mock(input_file="input_test_file_1.txt")
+        mock = Mock(input_file="input test file 1.txt")
 
         object_list = objects.make_object_list(mock)
 
         self.assertEqual(
             object_list[0].input_file,
-            "input_test_file_1.txt",
+            "input test file 1.txt",
             "*.txt 1 doesnt work",
         )
 
