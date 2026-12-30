@@ -23,7 +23,7 @@ def install():
 
 
 def test():
-    pytest.main(["-v", "tests/"])
+    pytest.main(["--verbose", "tests/"])
 
 
 def lint():
