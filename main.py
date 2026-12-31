@@ -23,7 +23,7 @@ def install():
 
 
 def test():
-    return pytest.main(["--verbose", "--strict-config", "--strict-markers", "tests/"])
+    return pytest.main(["--verbose", "--strict-config", "--strict-markers", "--capture=no", "tests/"])
 
 
 def lint():
