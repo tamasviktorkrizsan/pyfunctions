@@ -7,7 +7,7 @@ from pyfunctions import objects, algorithms
 
 load_dotenv()
 
-INPUT_TESTING_FOLDER_PATH = os.path.join(str(pathlib.Path.cwd()), os.getenv("INPUT_TESTING_PATH"))
+INPUT_TESTING_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), os.getenv("INPUT_TESTING_PATH",""))
 
 TEST_FILES = [
     "input test file 1.txt",

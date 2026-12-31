@@ -6,9 +6,9 @@ from pyfunctions import file_systems
 
 load_dotenv()
 
-INPUT_TESTING_FOLDER_PATH = os.path.join(str(pathlib.Path.cwd()), os.getenv("INPUT_TESTING_PATH"))
+INPUT_TESTING_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), os.getenv("INPUT_TESTING_PATH",""))
 
-OUTPUT_TESTING_FOLDER_PATH = os.path.join(str(pathlib.Path.cwd()), os.getenv("OUTPUT_TESTING_PATH"))
+OUTPUT_TESTING_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), os.getenv("OUTPUT_TESTING_PATH",""))
 
 
 @pytest.mark.output
@@ -20,11 +20,11 @@ class TestMakeFolderName(unittest.TestCase):
 
     def test_make_folder_name(self):
 
-        result = file_systems.make_folder_name("OUTPUT")
+        result = file_systems.make_folder_name("OUTPUT TEST FOLDER 1")
 
         self.assertEqual(
             result,
-            os.path.join(OUTPUT_TESTING_FOLDER_PATH, "OUTPUT"),
+            os.path.join(OUTPUT_TESTING_FOLDER_PATH, "OUTPUT TEST FOLDER 1"),
             "make_folder_name function is not working",
         )
 
@@ -52,12 +52,12 @@ class TestMakeFilename(unittest.TestCase):
         output_format = ".264"
 
         result = file_systems.make_filename(
-            input_filename, output_format, "OUTPUT"
+            input_filename, output_format, "OUTPUT TEST FOLDER 1"
         )
 
         self.assertEqual(
             result,
-            "OUTPUT\\test_file_1.264",
+            "OUTPUT TEST FOLDER 1\\test_file_1.264",
             "make_file_name function is not working",
         )
 

@@ -41,40 +41,40 @@ def make_folder_name(output_folder_name: str):
 
 
 def make_filename(
-    input_filename: str,
-    output_filename_suffix: str | None = None,
-    output_folder_name: str | None = None,
+    user_input_filename: str,
+    user_output_filename_suffix: str | None = None,
+    user_output_folder_name: str | None = None,
 ) -> str:
     """Create an output filename for output shell commands.
 
     Args:
 
-    input_filename(str | None): filename string.
+    user_input_filename(str | None): filename string.
 
-    output_filename_suffix(str | None): added ending to the filename with the
+    user_output_filename_suffix(str | None): added ending to the filename with the
     file extension included.
 
-    output_folder_name(str | None): optional. It will concat the filename with a
+    user_output_folder_name(str | None): optional. It will concat the filename with a
     folder or absolute path.
 
     Returns:     filename or full path in a raw string (for windows style
     paths).
     """
-    filename = pathlib.Path(input_filename)
+    filename = pathlib.Path(user_input_filename)
 
-    if output_filename_suffix is None:
+    if user_output_filename_suffix is None:
         output_filename = filter_filename(filename.stem)
 
     else:
         output_filename = (
-            filter_filename(filename.stem) + output_filename_suffix
+            filter_filename(filename.stem) + user_output_filename_suffix
         )
 
-    if output_folder_name is None:
+    if user_output_folder_name is None:
         return convert_raw_string(str(output_filename))
 
     else:
-        folder_name = pathlib.Path(output_folder_name)
+        folder_name = pathlib.Path(user_output_folder_name)
 
         output_path = convert_raw_string(
             str(folder_name.joinpath(output_filename))
@@ -83,16 +83,16 @@ def make_filename(
         return output_path
 
 
-def scan_extension(input_filename: str) -> str:
+def scan_extension(user_input_filename: str) -> str:
     """Get the input file name's extension.
 
     Extract the input file's extension.
 
-    Args:     input_filename(str): string.
+    Args:     user_input_filename(str): string.
 
     Returns:     file extension in the following format: ".extension"
     """
-    filename = pathlib.Path(input_filename)
+    filename = pathlib.Path(user_input_filename)
 
     extension = filename.suffix
 
