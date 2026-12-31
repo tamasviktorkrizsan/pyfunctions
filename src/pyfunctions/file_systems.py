@@ -6,6 +6,7 @@
 """This module contains file and folder related operations, including naming,
 search."""
 
+import ntpath
 import os
 import pathlib
 
@@ -60,24 +61,23 @@ def make_filename(
     Returns:     filename or full path in a raw string (for windows style
     paths).
     """
-    filename = pathlib.Path(user_input_filename)
+    filename_name = ntpath.basename(user_input_filename)
+    filename_stem = ntpath.splitext(filename_name)[0]
 
     if user_output_filename_suffix is None:
-        output_filename = filter_filename(filename.stem)
+        output_filename = filter_filename(filename_stem)
 
     else:
         output_filename = (
-            filter_filename(filename.stem) + user_output_filename_suffix
+            filter_filename(filename_stem) + user_output_filename_suffix
         )
 
     if user_output_folder_name is None:
         return convert_raw_string(str(output_filename))
 
     else:
-        folder_name = pathlib.Path(user_output_folder_name)
-
         output_path = convert_raw_string(
-            str(folder_name.joinpath(output_filename))
+            ntpath.join(user_output_folder_name, output_filename)
         )
 
         return output_path
