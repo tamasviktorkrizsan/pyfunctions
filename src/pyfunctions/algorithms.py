@@ -11,9 +11,9 @@ def search(pattern: str, array: list) -> bool:
     """Case-insensitive search for a pattern in a list.
 
     Args:
-        array: The list to search in.
         pattern: The pattern to search for.
-
+        array: The list to search in.
+        
     Returns:
         True if the pattern is found, False otherwise.
     """
