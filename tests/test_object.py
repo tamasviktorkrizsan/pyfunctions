@@ -5,7 +5,7 @@ from unittest.mock import Mock
 from dotenv import load_dotenv
 from pyfunctions import objects, algorithms
 
-load_dotenv()
+load_dotenv(dotenv_path=os.path.join(pathlib.Path.cwd(), "tests/.env"))
 
 INPUT_TESTING_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), os.getenv("INPUT_TESTING_PATH",""))
 

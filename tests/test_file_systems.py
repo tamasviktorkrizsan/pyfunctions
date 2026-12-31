@@ -4,11 +4,11 @@ import os, pathlib, unittest, pytest
 from dotenv import load_dotenv
 from pyfunctions import file_systems
 
-load_dotenv()
+load_dotenv(dotenv_path=os.path.join(pathlib.Path.cwd(), "tests/.env"))
 
-INPUT_TESTING_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), os.getenv("INPUT_TESTING_PATH",""))
+INPUT_TESTING_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), os.getenv("INPUT_TESTING_PATH"))
 
-OUTPUT_TESTING_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), os.getenv("OUTPUT_TESTING_PATH",""))
+OUTPUT_TESTING_FOLDER_PATH = os.path.join(pathlib.Path.cwd(), os.getenv("OUTPUT_TESTING_PATH"))
 
 
 @pytest.mark.output
