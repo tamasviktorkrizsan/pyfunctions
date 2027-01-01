@@ -1,9 +1,9 @@
-"""This module contains string related functions."""
-
 #!/usr/bin/env python3
 # part of python-functions Copyright (C) 2026 Tamas Viktor Krizsan
 # <https://github.com/tamasviktorkrizsan>
 # License: GPL-3.0-or-later
+
+"""This module contains string related functions."""
 
 
 def word_combinator(word_list1: list, word_list2: list, conjunctive: str = " ") -> list:

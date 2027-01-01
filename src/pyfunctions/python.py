@@ -1,3 +1,8 @@
+#!/usr/bin/env python3
+# part of python-functions Copyright (C) 2024 Tamas Viktor Krizsan
+# <https://github.com/tamasviktorkrizsan>
+# License: GPL-3.0-or-later
+
 """This modules allows defining custom python behaviour."""
 
 import sys
