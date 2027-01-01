@@ -248,7 +248,9 @@ for commits:
 
 ## Sources
 
-https://refactoring.guru/design-patterns
+<https://refactoring.guru/design-patterns>
+
+<https://youtube.com/playlist?list=PLyriihBWoulw06D-xIpt-OX_MGmU1nI25&si=9RjWMA2TCEmhTS4t>
 
 <https://en.wikipedia.org/wiki/Filename#Reserved_characters_and_words>
 
